@@ -1,0 +1,5 @@
+*Sinta-se livre para colocar o que quiser, afinal isso é apenas um template.*
+
+#### Sugestões
+
+Veja no painel de ferramentas o botão Insert, nele você poderá adicionar varias coisas legais na sua introdução, como: imagens, tabelas, códigos do R e citações.

@@ -1,0 +1,49 @@
+*Sinta-se livre para colocar o que quiser, afinal isso é apenas um template.*
+
+#### Sugestões
+
+Veja no painel de ferramentas o botão Insert, nele você poderá adicionar varias coisas legais na sua introdução, como: imagens, tabelas, códigos do R e citações.
+
+### Exemplo de como usar os dados que você já tem para escrever a sua metodologia
+
+Foram amostrados `r n_total` pinguins das espécies `r lista_pt(especies)`,
+em `r n_ilhas` localidades (`r lista_pt(ilhas)`).
+Os pinguins que apresentaram maior massa corporal foram os da espécie
+*`r especie_maior`* (média = `r fmt(massa_media_maior, 0)` g;
+DP = `r fmt(massa_dp_maior, 0)` g), enquanto a menor média foi observada em
+*`r especie_menor`* (`r fmt(massa_media_menor, 0)` g).
+A massa diferiu entre as espécies
+(ANOVA: *F*~`r gl_entre`;`r gl_dentro`~ = `r fmt(f_valor)`,
+*p* `r fmt_p(p_anova)`).
+
+```{r}
+#| label: fig-massa
+#| fig-cap: "Massa corporal (g) por espécie de pinguim."
+ggplot(dados, aes(x = reorder(especie, -massa, median, na.rm = TRUE),
+                  y = massa, fill = especie)) +
+  geom_boxplot(show.legend = FALSE, na.rm = TRUE) +
+  labs(x = "Espécie", y = "Massa corporal (g)") +
+  theme_minimal()
+```
+
+```{r}
+#| label: fig-nadadeira
+#| fig-cap: "Relação entre comprimento da nadadeira e massa corporal."
+ggplot(dados, aes(comp_nadad, massa, color = especie)) +
+  geom_point(alpha = 0.7, na.rm = TRUE) +
+  labs(x = "Comprimento da nadadeira (mm)",
+       y = "Massa corporal (g)", color = "Espécie") +
+  theme_minimal()
+```
+
+```{r}
+#| label: tbl-especie
+#| tbl-cap: "Massa corporal média por espécie."
+tab_especie |>
+  mutate(massa_media = round(massa_media, 0), massa_dp = round(massa_dp, 0)) |>
+  knitr::kable(col.names = c("Espécie", "n", "Massa média (g)", "DP (g)"))
+```
+
+A @fig-massa e a @tbl-especie resumem as diferenças entre espécies,
+e a @fig-nadadeira mostra a associação positiva entre tamanho da
+nadadeira e massa.

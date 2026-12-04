@@ -1,0 +1,25 @@
+---
+title: "Template"
+author: "Seu Nome"
+lang: pt-BR
+---
+
+```{r}
+#| include: false
+library(tidyverse)
+library(here)
+options(OutDec = ",")
+source(here("analises", "###descritiva.R"))
+```
+
+# Introdução
+
+{{< include 01-introducao.qmd >}}
+
+# Metodologia
+
+{{< include 02-metodologia.qmd >}}
+
+# Resultados
+
+{{< include 03-resultados.qmd >}}
